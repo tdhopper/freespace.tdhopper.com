@@ -22,7 +22,7 @@ done | sort -h
 
 ```bash
 codex agents
-codex delete SESSION_UUID  # permanently deletes session history
+codex delete SESSION_UUID  # deletes session and descendant history
 codex exec --ephemeral "Your task"  # no resumable session
 ```
 
@@ -30,7 +30,7 @@ codex exec --ephemeral "Your task"  # no resumable session
 
 ### Claude Code
 
-[Set `cleanupPeriodDays`](https://code.claude.com/docs/en/claude-directory) in `~/.claude/settings.json` (default: 30). Project purge also removes memory and checkpoints.
+[Set `cleanupPeriodDays`](https://code.claude.com/docs/en/claude-directory) in `~/.claude/settings.json` (default: 30). Project purge removes memory, checkpoints, and local project configuration. Use [2.1.353 or newer](https://code.claude.com/docs/en/changelog) to avoid a deletion bug.
 
 ```bash
 claude purge ~/work/finished-project --dry-run
@@ -39,9 +39,11 @@ claude purge ~/work/finished-project
 claude -p --no-session-persistence "Your task"
 ```
 
-Older versions with purge use `claude project purge`. Uninstall unused plugins with `/plugin`.
+Claude-managed worktrees live in each repo's `.claude/worktrees/`. [Delete finished background sessions](https://code.claude.com/docs/en/agent-view) to remove their managed worktrees. Uninstall unused plugins with `/plugin`.
 
 ### Gemini CLI
+
+From the project directory:
 
 ```bash
 gemini --list-sessions
