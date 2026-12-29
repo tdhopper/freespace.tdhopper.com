@@ -117,6 +117,38 @@ $for(header-includes)$
   $header-includes$
 $endfor$
 $-------------------------------------------------------------------------------
+<style>
+  .markdown-body .toc .toc-title {
+    font-size: 1em;
+    border: 0;
+    margin: 0 0 .75em;
+    padding: 0;
+  }
+  .markdown-body .toc > ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8em 1.5em;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .markdown-body .toc > ul > li { margin: 0; }
+  .markdown-body .toc > ul > li > a { font-weight: 600; }
+  .markdown-body .toc ul ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15em .8em;
+    list-style: none;
+    margin: .2em 0 0;
+    padding: 0;
+    font-size: .9em;
+  }
+  .markdown-body .toc ul ul li { margin: 0; }
+  @media (max-width: 640px) {
+    .markdown-body { padding: 20px; }
+    .markdown-body .toc > ul { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 <article class="markdown-body">
@@ -149,8 +181,8 @@ $--<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< END IF: title
 $--------------------------------------------------------------------------> toc
 $if(toc)$
 <hr>
-<nav id="$idprefix$TOC">
-<h1 class="toc-title">$if(toc-title)$$toc-title$$else$Contents$endif$</h1>
+<nav id="$idprefix$TOC" class="toc" aria-label="Contents">
+<h2 class="toc-title">$if(toc-title)$$toc-title$$else$Contents$endif$</h2>
 $toc$
 </nav>
 <hr>
